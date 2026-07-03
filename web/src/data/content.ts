@@ -7,4 +7,20 @@ export const content: Record<Lang, PortfolioContent> = {
   en: contentEn,
 };
 
-export type { Lang, PortfolioContent } from "./content.types";
+export type {
+  Lang,
+  PortfolioContent,
+  NavContent,
+  HeroContent,
+  StatsContent,
+  AboutContent,
+  ExperienceRole,
+  ExperienceContent,
+  ProjectContent,
+  StackGroup,
+  StackContent,
+  EducationItem,
+  EducationContent,
+  ContactContent,
+  FooterContent,
+} from "./content.types";
