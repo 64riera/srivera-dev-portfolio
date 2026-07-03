@@ -13,6 +13,7 @@
 }
 
 .glow {
+  composes: drift from "../../../styles/animations.module.css";
   position: absolute;
   top: -30%;
   right: -10%;
@@ -21,7 +22,6 @@
   background: radial-gradient(circle, rgba(var(--color-accent-rgb), 0.12), transparent 62%);
   filter: blur(16px);
   pointer-events: none;
-  animation: drift 18s ease-in-out infinite;
 }
 
 .grid {

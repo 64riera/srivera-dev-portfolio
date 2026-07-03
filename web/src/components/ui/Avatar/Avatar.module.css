@@ -26,15 +26,16 @@
 }
 
 .desktopGlow {
+  composes: breathe8 from "../../../styles/animations.module.css";
   position: absolute;
   inset: -9%;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--color-accent-rgb), 0.26), transparent 62%);
   filter: blur(28px);
-  animation: breathe 8s ease-in-out infinite;
 }
 
 .desktopRingSpin {
+  composes: spin from "../../../styles/animations.module.css";
   position: absolute;
   inset: -4%;
   border-radius: 50%;
@@ -47,10 +48,10 @@
   );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
-  animation: spin 14s linear infinite;
 }
 
 .desktopRingSpinRev {
+  composes: spinRev from "../../../styles/animations.module.css";
   position: absolute;
   inset: -4%;
   border-radius: 50%;
@@ -63,7 +64,6 @@
   );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
-  animation: spinRev 26s linear infinite;
 }
 
 .desktopRingStatic {
@@ -80,6 +80,7 @@
 }
 
 .floatChip {
+  composes: floaty from "../../../styles/animations.module.css";
   position: absolute;
   bottom: 6%;
   left: -10%;
@@ -89,7 +90,6 @@
   padding: 9px 13px;
   font-family: var(--font-mono);
   font-size: 11.5px;
-  animation: floaty 5s ease-in-out infinite;
   box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.9);
 }
 
@@ -121,15 +121,16 @@
 }
 
 .mobileGlow {
+  composes: breathe8 from "../../../styles/animations.module.css";
   position: absolute;
   inset: -16%;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--color-accent-rgb), 0.3), transparent 62%);
   filter: blur(12px);
-  animation: breathe 8s ease-in-out infinite;
 }
 
 .mobileRing {
+  composes: spin from "../../../styles/animations.module.css";
   position: absolute;
   inset: -7%;
   border-radius: 50%;
@@ -142,7 +143,6 @@
   );
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
   mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
-  animation: spin 14s linear infinite;
 }
 
 .mobilePhoto {

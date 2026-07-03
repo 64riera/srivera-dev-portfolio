@@ -8,9 +8,9 @@
 }
 
 .track {
+  composes: marq from "../../../styles/animations.module.css";
   display: inline-flex;
   gap: 40px;
-  animation: marq 26s linear infinite;
   will-change: transform;
 }
 

@@ -14,6 +14,7 @@
 }
 
 .glow {
+  composes: breathe12 from "../../../styles/animations.module.css";
   position: absolute;
   bottom: -40%;
   left: 20%;
@@ -22,7 +23,6 @@
   background: radial-gradient(circle, rgba(var(--color-accent-rgb), 0.1), transparent 62%);
   filter: blur(20px);
   pointer-events: none;
-  animation: breathe 12s ease-in-out infinite;
 }
 
 .grid {

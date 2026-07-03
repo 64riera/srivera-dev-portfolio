@@ -6,6 +6,7 @@
 }
 
 .aurora {
+  composes: aur from "../../../styles/animations.module.css";
   position: absolute;
   top: -8%;
   right: -6%;
@@ -14,7 +15,6 @@
   height: 820px;
   background: radial-gradient(circle, rgba(var(--color-accent-rgb), 0.13), transparent 62%);
   filter: blur(20px);
-  animation: aur 16s ease-in-out infinite;
   pointer-events: none;
   z-index: 0;
 }
@@ -78,7 +78,7 @@
 }
 
 .badgeDotPulse {
-  animation: pulse 2s ease-in-out infinite;
+  composes: pulse from "../../../styles/animations.module.css";
 }
 
 .badgeLabel {
@@ -174,13 +174,13 @@
 }
 
 .cursor {
+  composes: blink from "../../../styles/animations.module.css";
   display: inline-block;
   width: 8px;
   height: 15px;
   background: var(--color-accent);
   vertical-align: -2px;
   margin-left: 2px;
-  animation: blink 1s step-end infinite;
 }
 
 .ctaRow {
@@ -249,7 +249,7 @@
 }
 
 .statusDotPulse {
-  animation: pulse 2s ease-in-out infinite;
+  composes: pulse from "../../../styles/animations.module.css";
 }
 
 .statGrid {
