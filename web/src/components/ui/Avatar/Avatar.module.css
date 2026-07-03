@@ -1,0 +1,152 @@
+.photo {
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--color-border-alt);
+  background: var(--color-black);
+}
+
+/* Desktop avatar */
+
+.desktopContainer {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+@media (max-width: 860px) {
+  .desktopContainer {
+    display: none;
+  }
+}
+
+.desktopFrame {
+  position: relative;
+  width: min(360px, 72vw);
+  aspect-ratio: 1;
+}
+
+.desktopGlow {
+  position: absolute;
+  inset: -9%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--color-accent-rgb), 0.26), transparent 62%);
+  filter: blur(28px);
+  animation: breathe 8s ease-in-out infinite;
+}
+
+.desktopRingSpin {
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(var(--color-accent-rgb), 0.6) 44deg,
+    transparent 120deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+  animation: spin 14s linear infinite;
+}
+
+.desktopRingSpinRev {
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 180deg,
+    transparent 0deg,
+    rgba(230, 233, 238, 0.22) 28deg,
+    transparent 88deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation: spinRev 26s linear infinite;
+}
+
+.desktopRingStatic {
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-soft);
+}
+
+.desktopPhoto {
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+}
+
+.floatChip {
+  position: absolute;
+  bottom: 6%;
+  left: -10%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  animation: floaty 5s ease-in-out infinite;
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.9);
+}
+
+.floatDot {
+  color: var(--color-accent);
+}
+
+/* Mobile avatar */
+
+.mobileWrap {
+  display: none;
+  position: relative;
+  width: 104px;
+  height: 104px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .mobileWrap {
+    display: block;
+  }
+}
+
+@media (max-width: 380px) {
+  .mobileWrap {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+.mobileGlow {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--color-accent-rgb), 0.3), transparent 62%);
+  filter: blur(12px);
+  animation: breathe 8s ease-in-out infinite;
+}
+
+.mobileRing {
+  position: absolute;
+  inset: -7%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(var(--color-accent-rgb), 0.65) 44deg,
+    transparent 120deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  animation: spin 14s linear infinite;
+}
+
+.mobilePhoto {
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.9);
+}
