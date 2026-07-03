@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { Reveal } from "@/components/ui/Reveal/Reveal";
@@ -26,6 +27,17 @@ export function Project() {
             className={styles.card}
           >
             <div className={styles.glow} />
+            {item.image ? (
+              <div className={styles.thumb}>
+                <Image
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  fill
+                  sizes="(max-width: 860px) 100vw, 1160px"
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+            ) : null}
             <div className={styles.grid}>
               <div>
                 {item.award ? (

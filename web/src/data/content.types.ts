@@ -53,6 +53,16 @@ export interface ExperienceContent {
   roles: ExperienceRole[];
 }
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+}
+
+export interface ProjectLink {
+  href: string;
+  label: string;
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
@@ -60,7 +70,10 @@ export interface ProjectItem {
   tech: string[];
   features: string[];
   award?: string;
-  image?: { src: string; alt: string };
+  image?: ProjectImage;
+  gallery?: ProjectImage[];
+  detail?: string[];
+  link?: ProjectLink;
 }
 
 export interface ProjectContent {
@@ -68,6 +81,9 @@ export interface ProjectContent {
   title: string;
   backLabel: string;
   viewMore: string;
+  closeLabel: string;
+  prevLabel: string;
+  nextLabel: string;
   items: ProjectItem[];
 }
 

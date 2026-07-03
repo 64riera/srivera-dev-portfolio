@@ -47,6 +47,13 @@
   pointer-events: none;
 }
 
+.thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  background: var(--color-surface-alt);
+}
+
 .grid {
   position: relative;
   padding: clamp(28px, 5vw, 54px);

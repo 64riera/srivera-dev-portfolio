@@ -56,6 +56,35 @@
   text-wrap: pretty;
 }
 
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-radius: 100px;
+  padding: 11px 20px;
+  margin-bottom: 30px;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  opacity: 0.85;
+}
+
+.detail {
+  font-size: clamp(14.5px, 1.4vw, 17px);
+  line-height: 1.75;
+  color: var(--color-text-tertiary);
+  margin-bottom: 20px;
+  text-wrap: pretty;
+}
+
 .techRow {
   display: flex;
   flex-wrap: wrap;

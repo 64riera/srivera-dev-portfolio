@@ -20,6 +20,10 @@ describe("Project", () => {
 
       expect(within(card!).getByText(item.desc)).toBeInTheDocument();
 
+      if (item.image) {
+        expect(within(card!).getByAltText(item.image.alt)).toBeInTheDocument();
+      }
+
       for (const tag of item.tech) {
         expect(within(card!).getByText(tag)).toBeInTheDocument();
       }

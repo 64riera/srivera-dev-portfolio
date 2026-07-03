@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { ProjectGallery } from "@/components/projects/ProjectGallery/ProjectGallery";
 import styles from "./ProjectDetailBody.module.css";
 
 interface ProjectDetailBodyProps {
@@ -37,6 +38,21 @@ export function ProjectDetailBody({ slug }: ProjectDetailBodyProps) {
         ) : null}
         <h1 className={styles.title}>{item.title}</h1>
         <p className={styles.description}>{item.desc}</p>
+        {item.link ? (
+          <a
+            href={item.link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.link}
+          >
+            {item.link.label}
+          </a>
+        ) : null}
+        {item.detail?.map((paragraph) => (
+          <p key={paragraph} className={styles.detail}>
+            {paragraph}
+          </p>
+        ))}
         {item.tech.length > 0 ? (
           <div className={styles.techRow}>
             {item.tech.map((tag) => (
@@ -57,6 +73,7 @@ export function ProjectDetailBody({ slug }: ProjectDetailBodyProps) {
           </div>
         ) : null}
       </div>
+      {item.gallery ? <ProjectGallery images={item.gallery} /> : null}
     </article>
   );
 }

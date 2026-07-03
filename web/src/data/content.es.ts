@@ -84,34 +84,163 @@ export const contentEs: PortfolioContent = {
     title: "Proyectos seleccionados",
     backLabel: "← Volver",
     viewMore: "Ver detalles →",
+    closeLabel: "Cerrar",
+    prevLabel: "Anterior",
+    nextLabel: "Siguiente",
     items: [
       {
         slug: "panini-2026-tracker",
         title: "Rastreador del álbum Mundial Panini 2026",
-        desc: "Contenido pendiente — se agregará próximamente.",
-        tech: [],
-        features: [],
+        desc: "Control del álbum de estampas del Mundial 2026: qué tienes, qué te falta y qué tan cerca estás de completar cada selección, con progreso en tiempo real por confederación y por equipo.",
+        tech: ["Next.js", "React", "Node.js", "API propia"],
+        features: [
+          "Panel general con progreso del álbum",
+          "Vista por selección con estado de cada figurita",
+          "Alta rápida por código o nombre",
+          "Equipos completos y casi completos",
+          "Cuentas de usuario",
+          "Interfaz bilingüe ES/EN con temas",
+        ],
+        detail: [
+          "Pensada para coleccionistas que quieren saber exactamente qué les falta, qué tienen repetido y qué tan cerca están de completar cada selección, sin llevar la cuenta a mano ni adivinar en el panel oficial.",
+          "El panel general desglosa el avance por confederación (CONMEBOL, UEFA, CONCACAF, CAF, AFC, OFC) y por sección (Panini, FIFA World Cup, Coca-Cola), mientras que la vista por equipo permite marcar figuritas obtenidas en segundos gracias a la búsqueda con autocompletado.",
+        ],
+        link: { href: "https://mundial-tracker.srivera.xyz/", label: "Visitar sitio →" },
+        image: {
+          src: "/projects/panini-2026-tracker/dashboard.png",
+          alt: "Panel general: progreso del álbum, distribución y avance por confederación",
+        },
+        gallery: [
+          {
+            src: "/projects/panini-2026-tracker/dashboard.png",
+            alt: "Panel general: progreso del álbum, distribución y avance por confederación",
+          },
+          {
+            src: "/projects/panini-2026-tracker/album-equipo.png",
+            alt: "Vista de selección: figuritas de Ecuador con estado tengo/falta/duplicada",
+          },
+          {
+            src: "/projects/panini-2026-tracker/agregar-figuritas.png",
+            alt: "Alta rápida de figuritas por código o nombre",
+          },
+          {
+            src: "/projects/panini-2026-tracker/login.png",
+            alt: "Inicio de sesión",
+          },
+          {
+            src: "/projects/panini-2026-tracker/crear-cuenta.png",
+            alt: "Registro de cuenta nueva",
+          },
+        ],
       },
       {
         slug: "finance-tracker-ios",
         title: "App de finanzas personales (iOS)",
-        desc: "Contenido pendiente — se agregará próximamente.",
-        tech: [],
-        features: [],
+        desc: "App nativa de iOS para el control financiero diario: presupuestos, deudas con estrategias de pago reales y metas de ahorro con aportación mensual calculada automáticamente.",
+        tech: ["Swift", "SwiftUI", "SwiftData", "MVVM"],
+        features: [
+          "Resumen diario con racha y presupuestos",
+          "Registro de gastos en segundos",
+          "Estrategias de deuda: Bola de nieve y Avalancha",
+          "Metas con aportación mensual automática",
+          "Reportes con Perspectivas generadas",
+          "Diseño nativo en modo oscuro",
+        ],
+        detail: [
+          "Un proyecto personal para llevar el control financiero diario sin depender de una hoja de cálculo, construido como app nativa de iOS.",
+          "Incluye presupuestos por categoría, cuentas consolidadas en un solo patrimonio neto, y deudas con estrategias de pago Bola de nieve y Avalancha, con interés proyectado y meses restantes. Las metas de ahorro calculan automáticamente cuánto aportar cada mes, y los reportes incluyen una sección de Perspectivas con insights generados sobre tasa de ahorro y gasto por categoría.",
+          "Construida con SwiftUI y SwiftData bajo arquitectura MVVM, con diseño nativo en modo oscuro.",
+        ],
+        image: {
+          src: "/projects/finance-tracker-ios/resumen.png",
+          alt: "Resumen: saldo, racha diaria y presupuestos a vigilar de un vistazo",
+        },
+        gallery: [
+          {
+            src: "/projects/finance-tracker-ios/resumen.png",
+            alt: "Resumen: saldo, racha diaria y presupuestos a vigilar de un vistazo",
+          },
+          {
+            src: "/projects/finance-tracker-ios/cuentas.png",
+            alt: "Cuentas: patrimonio neto consolidado entre efectivo y tarjetas",
+          },
+          {
+            src: "/projects/finance-tracker-ios/deudas.png",
+            alt: "Deudas: estrategias Bola de nieve y Avalancha con interés proyectado",
+          },
+          {
+            src: "/projects/finance-tracker-ios/reportes-tendencia.png",
+            alt: "Reportes: ingresos vs. gastos y tendencia de saldo en el tiempo",
+          },
+          {
+            src: "/projects/finance-tracker-ios/reportes-perspectivas.png",
+            alt: "Reportes: gasto por categoría, métricas clave y Perspectivas generadas",
+          },
+          {
+            src: "/projects/finance-tracker-ios/transacciones.png",
+            alt: "Transacciones agrupadas por día con el neto ya calculado",
+          },
+          {
+            src: "/projects/finance-tracker-ios/presupuestos.png",
+            alt: "Presupuestos por categoría con cadencia y disponible restante",
+          },
+          {
+            src: "/projects/finance-tracker-ios/metas.png",
+            alt: "Metas de ahorro con aportación mensual calculada automáticamente",
+          },
+          {
+            src: "/projects/finance-tracker-ios/nueva-transaccion.png",
+            alt: "Registrar un gasto en segundos: teclado numérico y categorías a un toque",
+          },
+        ],
       },
       {
         slug: "idr-greenhouse",
         award: "Ganador — Concurso Estatal TecNM · Ago 2021",
         title: "Invernaderos inteligentes IoT",
-        desc: "Plataforma IoT en tiempo real que automatiza el monitoreo y la gestión de invernaderos tradicionales e hidropónicos. Programación de chips, sensores y actuadores con un dashboard web en vivo — diseñada para llevar agricultura de precisión a zonas rurales.",
-        tech: ["ESP32 / Arduino", "IoT", "Web en tiempo real", "Sensores & Actuadores"],
+        desc: "Plataforma IoT para automatizar y monitorear cultivos hidropónicos y de agricultura de precisión en tiempo real: un ESP32 conectado a los sensores y actuadores del sistema hidráulico se comunica en vivo con un dashboard web, sin tener que estar frente al invernadero.",
+        tech: ["ESP32 (C++)", "Socket.io", "Node.js / Express", "Vue.js"],
         features: [
-          "Monitoreo en tiempo real",
-          "Sensores y actuadores conectados",
-          "Programación de chips (ESP32)",
-          "Dashboard web en vivo",
-          "Riego e hidroponía automatizados",
-          "Enfocado en zonas rurales",
+          "Monitoreo en tiempo real de sensores",
+          "Sensores de nivel del tanque de nutrientes",
+          "Panel de control de bombas y servomotores",
+          "Configuración fina por actuador",
+          "Historial automático de mediciones",
+          "Cuentas de usuario con JWT",
+        ],
+        detail: [
+          "El ESP32 publica en vivo, por WebSockets (Socket.io), las lecturas de sensores y el estado de los actuadores; el backend en Node.js las retransmite a todos los clientes conectados y, mediante una tarea programada cada hora, guarda una instantánea en la base de datos para alimentar el historial.",
+          "Las rutas de dispositivos y configuración están protegidas con autenticación por JWT, y el servidor aplica cabeceras de seguridad HTTP (Helmet) sobre Express — pensado para operar sin supervisión constante en campo.",
+        ],
+        image: {
+          src: "/projects/idr-greenhouse/dashboard.png",
+          alt: "Dashboard: sensores en vivo, estado del dispositivo y paneles de control",
+        },
+        gallery: [
+          {
+            src: "/projects/idr-greenhouse/dashboard.png",
+            alt: "Dashboard: sensores en vivo, estado del dispositivo y paneles de control",
+          },
+          {
+            src: "/projects/idr-greenhouse/historial-mediciones.png",
+            alt: "Historial de mediciones registradas automáticamente",
+          },
+          {
+            src: "/projects/idr-greenhouse/config-servomotores.png",
+            alt: "Panel de configuración de servomotores",
+          },
+          {
+            src: "/projects/idr-greenhouse/editar-servomotor.png",
+            alt: "Edición de la configuración de un servomotor individual",
+          },
+          {
+            src: "/projects/idr-greenhouse/login.png",
+            alt: "Inicio de sesión",
+          },
+          {
+            src: "/projects/idr-greenhouse/crear-cuenta.png",
+            alt: "Registro de cuenta nueva",
+          },
         ],
       },
     ],
