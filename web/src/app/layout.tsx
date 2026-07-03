@@ -18,10 +18,30 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = process.env.SITE_URL || "https://portfolio.srivera.xyz";
+const title = "Sergio Rivera — Software Engineer";
+const description =
+  "Ingeniero de software full-stack: web, mobile e IoT. Portfolio de Sergio Rivera.";
+
 export const metadata: Metadata = {
-  title: "Sergio Rivera — Software Engineer",
-  description:
-    "Ingeniero de software full-stack: web, mobile e IoT. Portfolio de Sergio Rivera.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: siteUrl,
+    siteName: title,
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: title }],
+    locale: "es_MX",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og-image.png"],
+  },
 };
 
 export const viewport: Viewport = {
