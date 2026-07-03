@@ -90,7 +90,7 @@ export const contentEs: PortfolioContent = {
     items: [
       {
         slug: "panini-2026-tracker",
-        title: "Rastreador del álbum Mundial Panini 2026",
+        title: "Rastreador Álbum Mundial 2026 Panini",
         desc: "Control del álbum de estampas del Mundial 2026: qué tienes, qué te falta y qué tan cerca estás de completar cada selección, con progreso en tiempo real por confederación y por equipo.",
         tech: ["Next.js", "React", "Node.js", "API propia"],
         features: [
@@ -135,7 +135,7 @@ export const contentEs: PortfolioContent = {
       },
       {
         slug: "finance-tracker-ios",
-        title: "App de finanzas personales (iOS)",
+        title: "Lana (Finanzas Personales)",
         desc: "App nativa de iOS para el control financiero diario: presupuestos, deudas con estrategias de pago reales y metas de ahorro con aportación mensual calculada automáticamente.",
         tech: ["Swift", "SwiftUI", "SwiftData", "MVVM"],
         features: [
@@ -197,7 +197,7 @@ export const contentEs: PortfolioContent = {
       {
         slug: "idr-greenhouse",
         award: "Ganador — Concurso Estatal TecNM · Ago 2021",
-        title: "Invernaderos inteligentes IoT",
+        title: "Hidrux",
         desc: "Plataforma IoT para automatizar y monitorear cultivos hidropónicos y de agricultura de precisión en tiempo real: un ESP32 conectado a los sensores y actuadores del sistema hidráulico se comunica en vivo con un dashboard web, sin tener que estar frente al invernadero.",
         tech: ["ESP32 (C++)", "Socket.io", "Node.js / Express", "Vue.js"],
         features: [

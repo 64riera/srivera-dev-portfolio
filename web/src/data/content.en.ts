@@ -135,7 +135,7 @@ export const contentEn: PortfolioContent = {
       },
       {
         slug: "finance-tracker-ios",
-        title: "Personal Finance App (iOS)",
+        title: "Lana (Personal Finance)",
         desc: "Native iOS app for daily financial control: budgets, debt payoff with real strategies, and savings goals with automatically calculated monthly contributions.",
         tech: ["Swift", "SwiftUI", "SwiftData", "MVVM"],
         features: [
@@ -197,7 +197,7 @@ export const contentEn: PortfolioContent = {
       {
         slug: "idr-greenhouse",
         award: "Winner — TecNM State Contest · Aug 2021",
-        title: "Smart IoT Greenhouses",
+        title: "Hidrux",
         desc: "Real-time IoT platform to automate and monitor hydroponic crops and precision agriculture: an ESP32 wired to the hydraulic system's sensors and actuators talks live to a web dashboard, so you don't have to stand in front of the greenhouse.",
         tech: ["ESP32 (C++)", "Socket.io", "Node.js / Express", "Vue.js"],
         features: [
