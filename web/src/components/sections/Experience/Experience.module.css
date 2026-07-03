@@ -1,0 +1,89 @@
+.experience {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(50px, 8vh, 90px) clamp(20px, 5vw, 56px);
+}
+
+.title {
+  font-size: clamp(30px, 4.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin-bottom: 48px;
+}
+
+.timeline {
+  position: relative;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: clamp(16px, 3vw, 40px);
+  padding: 26px 0;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.timelineEnd {
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.period {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-accent);
+  margin-bottom: 8px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.role {
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.company {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 5px 0 14px;
+}
+
+.bulletList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.bulletItem {
+  display: flex;
+  gap: 11px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-tertiary);
+}
+
+.bulletMarker {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.bulletText {
+  text-wrap: pretty;
+}
