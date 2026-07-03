@@ -7,7 +7,6 @@ export function useTypingEffect(text: string, speedMs = 40): string {
 
   useEffect(() => {
     let i = 0;
-    setDisplayed("");
 
     const intervalId = setInterval(() => {
       setDisplayed(text.slice(0, i));
