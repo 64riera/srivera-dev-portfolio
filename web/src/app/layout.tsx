@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { LanguageProvider } from "@/i18n/LanguageContext";
+import { VisitorTracker } from "@/components/analytics/VisitorTracker/VisitorTracker";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -32,6 +33,7 @@ export default function RootLayout({
     <html lang="es" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
       <body>
         <LanguageProvider>{children}</LanguageProvider>
+        <VisitorTracker />
       </body>
     </html>
   );

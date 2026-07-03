@@ -1,0 +1,40 @@
+.block {
+  border: 1px solid var(--color-border-muted);
+  background: var(--color-surface-alt);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.title {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-bottom: 10px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+
+.key {
+  color: var(--color-text-bright);
+  text-transform: capitalize;
+}
+
+.count {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+}
+
+.empty {
+  color: var(--color-muted);
+  font-size: 13px;
+}

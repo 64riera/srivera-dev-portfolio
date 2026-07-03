@@ -26,5 +26,10 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
+    env: {
+      DASHBOARD_PASSWORD: "e2e-test-password",
+      DASHBOARD_SESSION_SECRET: "e2e-test-session-secret",
+      SITE_URL: `http://localhost:${PORT}`,
+    },
   },
 });

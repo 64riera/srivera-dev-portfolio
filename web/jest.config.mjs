@@ -18,6 +18,11 @@ const config = {
     "!src/lib/links.ts",
     "!src/app/layout.tsx",
     "!src/app/projects/layout.tsx",
+    "!src/app/dashboard/layout.tsx",
+    "!src/app/dashboard/page.tsx",
+    "!src/app/dashboard/login/page.tsx",
+    "!src/app/dashboard/links/**",
+    "!src/app/r/**",
     "!src/test-utils/**",
   ],
   coverageThreshold: {
