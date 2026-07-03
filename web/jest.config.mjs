@@ -17,6 +17,7 @@ const config = {
     "!src/data/content.en.ts",
     "!src/lib/links.ts",
     "!src/app/layout.tsx",
+    "!src/app/projects/layout.tsx",
     "!src/test-utils/**",
   ],
   coverageThreshold: {

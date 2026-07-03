@@ -1,0 +1,35 @@
+import { screen } from "@testing-library/react";
+import { render } from "@/test-utils/render";
+import { content } from "@/data/content";
+import { ProjectDetailBody } from "./ProjectDetailBody";
+
+describe("ProjectDetailBody", () => {
+  it("renders the matching project's full content, including its award", () => {
+    const item = content.en.proj.items.find((project) => project.slug === "idr-greenhouse")!;
+    render(<ProjectDetailBody slug="idr-greenhouse" />);
+
+    expect(screen.getByRole("heading", { level: 1, name: item.title })).toBeInTheDocument();
+    expect(screen.getByText(item.desc)).toBeInTheDocument();
+    expect(screen.getByText(item.award!)).toBeInTheDocument();
+
+    for (const tag of item.tech) {
+      expect(screen.getByText(tag)).toBeInTheDocument();
+    }
+    for (const feature of item.features) {
+      expect(screen.getByText(feature)).toBeInTheDocument();
+    }
+  });
+
+  it("omits the award badge for projects without one", () => {
+    const item = content.en.proj.items.find((project) => project.slug === "panini-2026-tracker")!;
+    render(<ProjectDetailBody slug="panini-2026-tracker" />);
+
+    expect(screen.getByRole("heading", { level: 1, name: item.title })).toBeInTheDocument();
+    expect(screen.queryByText(/TecNM/)).not.toBeInTheDocument();
+  });
+
+  it("renders nothing for an unknown slug", () => {
+    const { container } = render(<ProjectDetailBody slug="does-not-exist" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});

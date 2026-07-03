@@ -1,0 +1,104 @@
+.project {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vh, 72px) clamp(20px, 5vw, 56px) clamp(60px, 10vh, 110px);
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: clamp(28px, 5vw, 48px);
+  background: var(--color-surface-alt);
+}
+
+.body {
+  max-width: 760px;
+}
+
+.award {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(var(--color-accent-rgb), 0.1);
+  border: 1px solid rgba(var(--color-accent-rgb), 0.3);
+  border-radius: 100px;
+  padding: 6px 14px;
+  margin-bottom: 22px;
+}
+
+.awardIcon {
+  color: var(--color-accent);
+}
+
+.awardText {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--color-accent);
+  letter-spacing: 0.03em;
+}
+
+.title {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin-bottom: 22px;
+}
+
+.description {
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.7;
+  color: var(--color-text-tertiary);
+  margin-bottom: 30px;
+  text-wrap: pretty;
+}
+
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 30px;
+}
+
+.techTag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  border: 1px solid var(--color-border-alt);
+  background: var(--color-surface-alt);
+  padding: 6px 12px;
+  border-radius: 100px;
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--color-border-muted);
+  background: var(--color-surface-alt);
+  border-radius: 10px;
+  padding: 13px 15px;
+}
+
+.featureDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+  box-shadow: 0 0 8px var(--color-accent);
+}
+
+.featureText {
+  font-size: 14px;
+  color: var(--color-text-bright);
+}

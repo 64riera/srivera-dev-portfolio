@@ -11,7 +11,7 @@ describe("Footer", () => {
     expect(screen.getByText(new RegExp(content.en.footer.built))).toBeInTheDocument();
 
     const topLink = screen.getByRole("link");
-    expect(topLink).toHaveAttribute("href", "#top");
+    expect(topLink).toHaveAttribute("href", "/#top");
     expect(topLink).toHaveTextContent(content.en.footer.top);
   });
 });

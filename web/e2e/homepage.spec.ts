@@ -15,6 +15,9 @@ test.describe("Homepage", () => {
       await expect(page.locator(`#${id}`)).toBeAttached();
     }
 
+    const projectLinks = page.locator('#project a[href^="/projects/"]');
+    await expect(projectLinks).toHaveCount(3);
+
     await expect(page.locator("footer")).toBeAttached();
   });
 });

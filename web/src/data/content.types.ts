@@ -53,13 +53,22 @@ export interface ExperienceContent {
   roles: ExperienceRole[];
 }
 
-export interface ProjectContent {
-  kicker: string;
-  award: string;
+export interface ProjectItem {
+  slug: string;
   title: string;
   desc: string;
   tech: string[];
   features: string[];
+  award?: string;
+  image?: { src: string; alt: string };
+}
+
+export interface ProjectContent {
+  kicker: string;
+  title: string;
+  backLabel: string;
+  viewMore: string;
+  items: ProjectItem[];
 }
 
 export interface StackGroup {

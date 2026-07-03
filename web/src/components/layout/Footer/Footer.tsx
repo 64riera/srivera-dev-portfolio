@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLanguage } from "@/i18n/LanguageContext";
 import styles from "./Footer.module.css";
 
@@ -12,9 +13,9 @@ export function Footer() {
       <span className={styles.copy}>
         © {year} Sergio Rivera · {t.footer.built}
       </span>
-      <a href="#top" className={styles.top}>
+      <Link href="/#top" className={styles.top}>
         {t.footer.top} ↑
-      </a>
+      </Link>
     </footer>
   );
 }
