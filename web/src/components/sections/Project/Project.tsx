@@ -38,37 +38,25 @@ export function Project() {
                 />
               </div>
             ) : null}
-            <div className={styles.grid}>
-              <div>
-                {item.award ? (
-                  <div className={styles.award}>
-                    <span className={styles.awardIcon}>🏆</span>
-                    <span className={styles.awardText}>{item.award}</span>
-                  </div>
-                ) : null}
-                <h3 className={styles.cardTitle}>{item.title}</h3>
-                <p className={styles.description}>{item.desc}</p>
-                {item.tech.length > 0 ? (
-                  <div className={styles.techRow}>
-                    {item.tech.map((tag) => (
-                      <span key={tag} className={styles.techTag}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
-                <span className={styles.viewMore}>{t.proj.viewMore}</span>
-              </div>
-              {item.features.length > 0 ? (
-                <div className={styles.featureList}>
-                  {item.features.map((feature) => (
-                    <div key={feature} className={styles.featureItem}>
-                      <span className={styles.featureDot} />
-                      <span className={styles.featureText}>{feature}</span>
-                    </div>
+            <div className={styles.body}>
+              {item.award ? (
+                <div className={styles.award}>
+                  <span className={styles.awardIcon}>🏆</span>
+                  <span className={styles.awardText}>{item.award}</span>
+                </div>
+              ) : null}
+              <h3 className={styles.cardTitle}>{item.title}</h3>
+              <p className={styles.description}>{item.desc}</p>
+              {item.tech.length > 0 ? (
+                <div className={styles.techRow}>
+                  {item.tech.map((tag) => (
+                    <span key={tag} className={styles.techTag}>
+                      {tag}
+                    </span>
                   ))}
                 </div>
               ) : null}
+              <span className={styles.viewMore}>{t.proj.viewMore}</span>
             </div>
           </Reveal>
         ))}

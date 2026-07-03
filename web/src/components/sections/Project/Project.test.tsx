@@ -27,9 +27,6 @@ describe("Project", () => {
       for (const tag of item.tech) {
         expect(within(card!).getByText(tag)).toBeInTheDocument();
       }
-      for (const feature of item.features) {
-        expect(within(card!).getByText(feature)).toBeInTheDocument();
-      }
     }
   });
 

@@ -13,16 +13,17 @@
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
 }
 
 .card {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--color-border);
-  border-radius: 20px;
+  border-radius: 16px;
   overflow: hidden;
   background: linear-gradient(160deg, var(--color-surface-project), #0c0e12);
   color: inherit;
@@ -40,8 +41,8 @@
   position: absolute;
   top: -30%;
   right: -10%;
-  width: 520px;
-  height: 520px;
+  width: 320px;
+  height: 320px;
   background: radial-gradient(circle, rgba(var(--color-accent-rgb), 0.12), transparent 62%);
   filter: blur(16px);
   pointer-events: none;
@@ -50,34 +51,28 @@
 .thumb {
   position: relative;
   width: 100%;
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 16 / 9;
   background: var(--color-surface-alt);
 }
 
-.grid {
+.body {
   position: relative;
-  padding: clamp(28px, 5vw, 54px);
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: clamp(28px, 5vw, 56px);
-  align-items: center;
-}
-
-@media (max-width: 860px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .award {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   background: rgba(var(--color-accent-rgb), 0.1);
   border: 1px solid rgba(var(--color-accent-rgb), 0.3);
   border-radius: 100px;
-  padding: 6px 14px;
-  margin-bottom: 22px;
+  padding: 5px 12px;
+  margin-bottom: 14px;
+  align-self: flex-start;
 }
 
 .awardIcon {
@@ -86,77 +81,52 @@
 
 .awardText {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--color-accent);
   letter-spacing: 0.03em;
 }
 
 .cardTitle {
-  font-size: clamp(28px, 3.6vw, 44px);
+  font-size: clamp(19px, 2vw, 22px);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  margin-bottom: 18px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
 }
 
 .description {
-  font-size: clamp(15px, 1.5vw, 18px);
-  line-height: 1.7;
+  font-size: 14.5px;
+  line-height: 1.6;
   color: var(--color-text-tertiary);
-  margin-bottom: 26px;
+  margin-bottom: 18px;
   text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .techRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 8px;
+  margin-top: auto;
 }
 
 .techTag {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--color-text-tertiary);
   border: 1px solid var(--color-border-alt);
   background: var(--color-surface-alt);
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 100px;
-}
-
-.featureList {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.featureItem {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid var(--color-border-muted);
-  background: var(--color-surface-alt);
-  border-radius: 10px;
-  padding: 13px 15px;
-}
-
-.featureDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  flex-shrink: 0;
-  box-shadow: 0 0 8px var(--color-accent);
-}
-
-.featureText {
-  font-size: 14px;
-  color: var(--color-text-bright);
 }
 
 .viewMore {
   display: inline-block;
-  margin-top: 22px;
+  margin-top: 16px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--color-accent);
 }
