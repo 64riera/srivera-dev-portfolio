@@ -1,0 +1,22 @@
+.marquee {
+  border-top: 1px solid var(--color-border-nav);
+  border-bottom: 1px solid var(--color-border-nav);
+  padding: 16px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--color-surface-alt-2);
+}
+
+.track {
+  display: inline-flex;
+  gap: 40px;
+  animation: marq 26s linear infinite;
+  will-change: transform;
+}
+
+.item {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--color-muted);
+  letter-spacing: 0.04em;
+}
