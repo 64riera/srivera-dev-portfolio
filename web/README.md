@@ -5,18 +5,21 @@ desde el prototipo original en `impactful-software-engineer-portfolio/`.
 
 ## Editar el contenido
 
-Todo el texto del sitio (español e inglés) vive en `src/data/`, separado de
-los componentes visuales:
+Todo el texto del sitio (español e inglés) y los proyectos con sus imágenes
+se administran desde **Notion** — ver [Contenido desde Notion
+(CMS)](#contenido-desde-notion-cms) más abajo. No hace falta tocar código ni
+hacer deploy para cambiar un texto, agregar un proyecto o subir una captura
+nueva.
 
-- `src/data/content.es.ts` — contenido en español.
-- `src/data/content.en.ts` — contenido en inglés.
-- `src/data/content.types.ts` — forma tipada del contenido (`PortfolioContent`).
+- `src/data/content.types.ts` — forma tipada del contenido (`PortfolioContent`),
+  el contrato que respeta tanto Notion como el contenido de respaldo.
+- `src/data/fallbackContent.es.ts` / `fallbackContent.en.ts` — copia estática
+  de respaldo: se usa si Notion no está configurado o no responde, para que
+  el sitio nunca se quede en blanco por una falla del CMS.
+- `src/lib/notion/` — capa que lee las bases de datos de Notion y arma el
+  contenido; ver `getPortfolioContent()` en `src/lib/notion/content.ts`.
 
-Para cambiar un texto (experiencia, stack, educación, proyecto, etc.) solo
-edita el archivo del idioma correspondiente — no hace falta tocar ningún
-componente `.tsx`.
-
-Otros valores editables:
+Otros valores editables directamente en código:
 
 - `src/lib/links.ts` — URLs de LinkedIn/GitHub y correo de contacto.
 - `src/components/sections/Marquee/Marquee.tsx` — lista de tecnologías del
@@ -90,6 +93,40 @@ una cuenta, pero se pierde si no hay un volumen persistente al desplegar en
 Docker. Sin `DASHBOARD_PASSWORD`/`DASHBOARD_SESSION_SECRET`, `/dashboard`
 simplemente no deja iniciar sesión.
 
+## Contenido desde Notion (CMS)
+
+Todo el copy del sitio (Hero, About, Experiencia, Stack, Educación, Contacto,
+Nav, Footer) y los proyectos (con su thumbnail y galería de imágenes) viven
+en 5 bases de datos de Notion. El sitio las lee al renderizar, cachea el
+resultado y solo vuelve a pedirlas cuando expira el cache o se pulsa
+"Actualizar contenido" en `/dashboard`.
+
+1. Crea una integración interna en <https://www.notion.so/my-integrations>
+   y copia su token (`NOTION_API_KEY`).
+2. Crea 5 bases de datos en Notion — **Site Copy**, **Projects**,
+   **Experience Roles**, **Stack Groups**, **Education Items** — con las
+   propiedades que espera cada una (ver los módulos en `src/lib/notion/`
+   para la lista exacta de propiedades por base: `siteCopy.ts`,
+   `projects.ts`, `experience.ts`, `stack.ts`, `education.ts`).
+3. Comparte cada base con tu integración (`···` → `Add connections`) y copia
+   el id de 32 caracteres de la URL de cada una en `.env`
+   (`NOTION_SITE_COPY_DATABASE_ID`, etc.).
+4. Crea un Blob Store en tu proyecto de Vercel (`Storage` → `Create Database`
+   → `Blob`, gratuito en el plan Hobby para este volumen de imágenes) y copia
+   `BLOB_READ_WRITE_TOKEN` a `.env`. Las imágenes que subas en Notion (URLs
+   firmadas que expiran en ~1h) se descargan y resuben aquí para quedar con
+   una URL pública estable que `next/image` puede optimizar.
+5. Semilla las 5 bases con el contenido actual del sitio (para no tener que
+   volver a escribirlo a mano):
+
+   ```bash
+   npm run seed:notion
+   ```
+
+Si `NOTION_API_KEY` o cualquier `NOTION_*_DATABASE_ID` falta o Notion no
+responde, el sitio sirve automáticamente el contenido de respaldo
+(`src/data/fallbackContent.es.ts` / `.en.ts`) en vez de romperse.
+
 ## Docker
 
 La app corre en un contenedor con el standalone server de Next.js:
@@ -122,11 +159,14 @@ src/
 │   └── ui/         # piezas reutilizables: Reveal, AnimatedCounter, SectionKicker, Avatar
 ├── hooks/          # useTypingEffect, useRevealOnScroll, useAnimatedCounter
 ├── i18n/           # contexto de idioma (ES/EN) y detección inicial
-├── data/           # contenido bilingüe tipado
+├── data/           # tipos de contenido + copia de respaldo (fallbackContent)
 ├── lib/
 │   ├── analytics/  # UA parsing, geo-IP, cookies de tracking
 │   ├── auth/       # sesión firmada del panel de analíticas
-│   └── db/         # cliente Turso/libSQL, esquema y queries
-├── middleware.ts   # protege /dashboard y /api/admin/*
+│   ├── db/         # cliente Turso/libSQL, esquema y queries
+│   └── notion/     # lee las 5 bases de Notion y arma PortfolioContent
+├── proxy.ts        # protege /dashboard y /api/admin/*
 └── test-utils/     # render con providers y mock de IntersectionObserver
+scripts/
+└── seed-notion.ts  # migra fallbackContent → las bases de datos de Notion
 ```

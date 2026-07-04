@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { content } from "../src/data/content";
+import { fallbackContent as content } from "../src/data/fallbackContent";
 
 test.describe("Language toggle", () => {
   test("switches the visible hero copy between Spanish and English", async ({ page }) => {

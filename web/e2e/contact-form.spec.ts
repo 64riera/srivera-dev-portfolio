@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { content } from "../src/data/content";
+import { fallbackContent as content } from "../src/data/fallbackContent";
 
 test.describe("Contact form", () => {
   test("submits the form and shows the sent confirmation", async ({ page }) => {

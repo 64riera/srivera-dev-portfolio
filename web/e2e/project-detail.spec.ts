@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { content } from "../src/data/content";
+import { fallbackContent as content } from "../src/data/fallbackContent";
 
 test.describe("Project detail pages", () => {
   test("clicking a project card navigates to its own detail page", async ({ page }) => {

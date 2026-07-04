@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import { render } from "@/test-utils/render";
-import { content } from "@/data/content";
+import { fallbackContent as content } from "@/data/fallbackContent";
 import { ProjectDetailBody } from "./ProjectDetailBody";
 
 describe("ProjectDetailBody", () => {

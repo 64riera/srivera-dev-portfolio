@@ -1,5 +1,5 @@
 import { render, screen } from "@/test-utils/render";
-import { content } from "@/data/content";
+import { fallbackContent as content } from "@/data/fallbackContent";
 import { Footer } from "./Footer";
 
 describe("Footer", () => {

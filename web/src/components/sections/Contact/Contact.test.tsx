@@ -1,7 +1,7 @@
 import userEvent from "@testing-library/user-event";
 import { act, screen } from "@testing-library/react";
 import { render } from "@/test-utils/render";
-import { content } from "@/data/content";
+import { fallbackContent as content } from "@/data/fallbackContent";
 import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/links";
 import { buildMailtoUrl } from "@/lib/mailto";
 import { Contact } from "./Contact";
