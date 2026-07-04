@@ -1,6 +1,6 @@
 import type { PortfolioContent } from "./content.types";
 
-export const contentEn: PortfolioContent = {
+export const fallbackContentEn: PortfolioContent = {
   nav: {
     about: "About",
     experience: "Experience",

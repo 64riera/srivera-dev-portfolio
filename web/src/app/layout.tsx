@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { VisitorTracker } from "@/components/analytics/VisitorTracker/VisitorTracker";
+import { getPortfolioContent } from "@/lib/notion/content";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -51,15 +52,17 @@ export const viewport: Viewport = {
   userScalable: false,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const content = await getPortfolioContent();
+
   return (
     <html lang="es" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
       <body>
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider content={content}>{children}</LanguageProvider>
         <VisitorTracker />
       </body>
     </html>

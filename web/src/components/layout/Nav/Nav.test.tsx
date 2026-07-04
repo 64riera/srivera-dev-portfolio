@@ -1,6 +1,6 @@
 import userEvent from "@testing-library/user-event";
 import { act, render, screen } from "@/test-utils/render";
-import { content } from "@/data/content";
+import { fallbackContent as content } from "@/data/fallbackContent";
 import { Nav } from "./Nav";
 
 describe("Nav", () => {

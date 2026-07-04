@@ -9,7 +9,8 @@ import {
   useSyncExternalStore,
 } from "react";
 import type { ReactNode } from "react";
-import { content, type Lang, type PortfolioContent } from "@/data/content";
+import type { Lang, PortfolioContent } from "@/data/content";
+import { fallbackContent } from "@/data/fallbackContent";
 import { detectInitialLanguage } from "./detectInitialLanguage";
 
 interface LanguageContextValue {
@@ -38,7 +39,18 @@ function getServerSnapshot(): Lang {
   return "es";
 }
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+interface LanguageProviderProps {
+  children: ReactNode;
+  /**
+   * Content for both languages, keyed by `Lang`. Defaults to the static
+   * fallback seed so existing tests and any consumer that doesn't fetch
+   * from Notion keep working unchanged. Production passes the content
+   * resolved by `getPortfolioContent()` from the root layout.
+   */
+  content?: Record<Lang, PortfolioContent>;
+}
+
+export function LanguageProvider({ children, content = fallbackContent }: LanguageProviderProps) {
   const detectedLang = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   const [manualLang, setManualLang] = useState<Lang | null>(null);
   const lang = manualLang ?? detectedLang;
@@ -55,7 +67,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       langOther: lang === "es" ? "EN" : "ES",
       toggleLang,
     }),
-    [lang, toggleLang],
+    [lang, toggleLang, content],
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
